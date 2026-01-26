@@ -66,7 +66,7 @@ void main() {
   Hospital h = Hospital();
 
   Patient p1 = Patient(1, "Rahul", 30, 5, 3000, "jeel");
-  Patient p2 = Patient(2, "Anita", 25, 3, 2000, "Raj");
+  Patient p2 = Patient(2, "Anita", 25, 3, 2000, "Rajsdf");
 
   h.addPatient(p1); // assigned
   h.addPatient(p2); // not available
