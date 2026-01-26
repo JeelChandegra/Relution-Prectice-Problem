@@ -1,3 +1,5 @@
+import 'dart:io';
+
 class Student {
   int id;
   String name;
@@ -19,7 +21,6 @@ class Course {
 
   Course(this.courseName, this.seatLimit);
 
-  // Register student
   void registerStudent(Student s) {
     if (enrolledStudents.length < seatLimit) {
       enrolledStudents.add(s);
@@ -30,12 +31,10 @@ class Course {
     }
   }
 
-  // Remove student (seat becomes available)
   void removeStudent(Student s) {
     if (enrolledStudents.remove(s)) {
       print("${s.name} removed from $courseName");
 
-      // Move first waitlisted student to enrolled
       if (waitList.isNotEmpty) {
         Student next = waitList.removeAt(0);
         enrolledStudents.add(next);
@@ -44,7 +43,6 @@ class Course {
     }
   }
 
-  // Display status
   void showStatus() {
     print("\n--- Course: $courseName ---");
 
@@ -62,41 +60,92 @@ class Course {
   }
 }
 
-class AllCourse{
-  List<Course>cs=[];
+class AllCourse {
+  List<Course> cs = [];
 
-  void addCourse(Course c){
+  void addCourse(Course c) {
     cs.add(c);
   }
-  void showAllCourses(){
+
+  void showAllCourses() {
     print("-- All Courses ---");
-    for (var c in cs){
+    for (var c in cs) {
       print(c.courseName);
     }
   }
-
 }
 
 void main() {
-  Course dartCourse = Course("Dart Programming", 2);
-  AllCourse c = new AllCourse();
+  // take course details dynamically
+  print("Enter course name:");
+  String courseName = stdin.readLineSync()!;
+
+  print("Enter seat limit:");
+  int seatLimit = int.parse(stdin.readLineSync()!);
+
+  Course dartCourse = Course(courseName, seatLimit);
+  AllCourse c = AllCourse();
   c.addCourse(dartCourse);
-  c.showAllCourses();
 
-  Student s1 = Student(1, "Rahul");
-  Student s2 = Student(2, "Anita");
-  Student s3 = Student(3, "Karan");
-  Student s4 = Student(4, "Meena");
+  while (true) {
+    print("""
+===== Menu =====
+1. Register Student
+2. Remove Student
+3. Show Status
+4. Show All Courses
+5. Exit
+Enter choice:
+""");
 
-  dartCourse.registerStudent(s1);
-  dartCourse.registerStudent(s2);
-  dartCourse.registerStudent(s3); // goes to waitlist
-  dartCourse.registerStudent(s4); // goes to waitlist
+    int choice = int.parse(stdin.readLineSync()!);
 
-  dartCourse.showStatus();
+    if (choice == 1) {
+      print("Enter student id:");
+      int id = int.parse(stdin.readLineSync()!);
 
-  // Remove one enrolled student
-  dartCourse.removeStudent(s1);
+      print("Enter student name:");
+      String name = stdin.readLineSync()!;
 
-  dartCourse.showStatus();
+      Student s = Student(id, name);
+      dartCourse.registerStudent(s);
+    }
+
+    else if (choice == 2) {
+      print("Enter student id to remove:");
+      int id = int.parse(stdin.readLineSync()!);
+
+      // find student object from enrolled list
+      Student? toRemove;
+      for (var s in dartCourse.enrolledStudents) {
+        if (s.id == id) {
+          toRemove = s;
+          break;
+        }
+      }
+
+      if (toRemove != null) {
+        dartCourse.removeStudent(toRemove);
+      } else {
+        print("Student not found in enrolled list");
+      }
+    }
+
+    else if (choice == 3) {
+      dartCourse.showStatus();
+    }
+
+    else if (choice == 4) {
+      c.showAllCourses();
+    }
+
+    else if (choice == 5) {
+      print("Exiting...");
+      break;
+    }
+
+    else {
+      print("Invalid choice!");
+    }
+  }
 }
