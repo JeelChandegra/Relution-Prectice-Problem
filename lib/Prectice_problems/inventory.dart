@@ -1,15 +1,15 @@
+import 'dart:io';
+
 class Inventory {
   Map<String, List<Product>> stock = {};
-
 
   void addProduct(String category, Product product) {
     if (!stock.containsKey(category)) {
       stock[category] = [];
     }
     stock[category]!.add(product);
-    print("${product.name} added to category $category");
+    print("Product added successfully!");
   }
-
 
   void showInventory() {
     print("\n------ INVENTORY ------");
@@ -21,38 +21,44 @@ class Inventory {
     });
     print("-----------------------");
   }
+
+  Product? findProduct(String category, String name) {
+    if (!stock.containsKey(category)) return null;
+
+    for (var p in stock[category]!) {
+      if (p.name == name) return p;
+    }
+    return null;
+  }
 }
 
 class Product {
   String name;
   double price;
-  int _quantity; // encapsulated
+  int _quantity;
   int threshold = 5;
 
   Product(this.name, this.price, this._quantity);
 
   int get quantity => _quantity;
 
-  // Add stock
   void addStock(int qty) {
     if (qty > 0) {
       _quantity += qty;
-      print("Stock added for $name. New quantity: $_quantity");
+      print("Stock added. New quantity: $_quantity");
     }
   }
-
 
   void reduceStock(int qty) {
     if (qty <= _quantity) {
       _quantity -= qty;
-      print("Stock reduced for $name. New quantity: $_quantity");
-
+      print("Stock reduced. New quantity: $_quantity");
 
       if (_quantity <= threshold) {
         print("⚠ Low stock alert for $name");
       }
     } else {
-      print("❌ Not enough stock for $name");
+      print("❌ Not enough stock available");
     }
   }
 }
@@ -60,31 +66,82 @@ class Product {
 void main() {
   Inventory inventory = Inventory();
 
+  while (true) {
+    print("""
+===== Inventory Menu =====
+1. Add Product
+2. Add Stock
+3. Reduce Stock
+4. Show Inventory
+5. Exit
+Enter choice:
+""");
 
-  Product p1 = Product("Laptop", 60000, 10);
-  Product p2 = Product("Mobile", 20000, 3);
-  Product p3 = Product("Rice", 60, 20);
-  Product p4 = Product("Milk", 40, 2);
+    int choice = int.parse(stdin.readLineSync()!);
 
+    if (choice == 1) {
+      print("Enter category:");
+      String category = stdin.readLineSync()!;
 
-  inventory.addProduct("Electronics", p1);
-  inventory.addProduct("Electronics", p2);
-  inventory.addProduct("Food", p3);
-  inventory.addProduct("Food", p4);
+      print("Enter product name:");
+      String name = stdin.readLineSync()!;
 
+      print("Enter price:");
+      double price = double.parse(stdin.readLineSync()!);
 
-  inventory.showInventory();
+      print("Enter quantity:");
+      int qty = int.parse(stdin.readLineSync()!);
 
+      inventory.addProduct(category, Product(name, price, qty));
+    }
 
-  p2.reduceStock(1);
-  p4.reduceStock(1);
+    else if (choice == 2) {
+      print("Enter category:");
+      String category = stdin.readLineSync()!;
 
+      print("Enter product name:");
+      String name = stdin.readLineSync()!;
 
-  p2.addStock(5);
+      Product? p = inventory.findProduct(category, name);
 
+      if (p == null) {
+        print("Product not found!");
+      } else {
+        print("Enter quantity to add:");
+        int qty = int.parse(stdin.readLineSync()!);
+        p.addStock(qty);
+      }
+    }
 
-  p4.reduceStock(10);
+    else if (choice == 3) {
+      print("Enter category:");
+      String category = stdin.readLineSync()!;
 
+      print("Enter product name:");
+      String name = stdin.readLineSync()!;
 
-  inventory.showInventory();
+      Product? p = inventory.findProduct(category, name);
+
+      if (p == null) {
+        print("Product not found!");
+      } else {
+        print("Enter quantity to reduce:");
+        int qty = int.parse(stdin.readLineSync()!);
+        p.reduceStock(qty);
+      }
+    }
+
+    else if (choice == 4) {
+      inventory.showInventory();
+    }
+
+    else if (choice == 5) {
+      print("Exiting...");
+      break;
+    }
+
+    else {
+      print("Invalid choice!");
+    }
+  }
 }
