@@ -13,14 +13,13 @@ class Validate {
     password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'));
     bool hasMinLength = password.length >= 8;
 
-    // Strength calculation
     if (hasUppercase) strength++;
     if (hasLowercase) strength++;
     if (hasNumber) strength++;
     if (hasSpecial) strength++;
     if (hasMinLength) strength++;
 
-    // Error messages
+
     if (!hasUppercase) {
       errors.add("Password must contain uppercase letters");
     }

@@ -16,16 +16,12 @@ class OnlineExam {
   List<MCQ> questions = [
     MCQ("Which keyword is used to create an object in Dart?",
         "class", "new", "object", "create", "new"),
-
     MCQ("Which concept allows one class to acquire properties of another class?",
         "Encapsulation", "Inheritance", "Polymorphism", "Abstraction", "Inheritance"),
-
     MCQ("Which is the entry point of Dart program?",
         "start()", "run()", "main()", "init()", "main()"),
-
     MCQ("Which collection stores key-value pairs?",
         "List", "Set", "Map", "Queue", "Map"),
-
     MCQ("What does final mean?",
         "Value can change", "Value cannot change", "Loop only", "Method only",
         "Value cannot change"),

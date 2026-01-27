@@ -15,7 +15,7 @@ class TaxiFareRules {
   static double calculateDistanceFare(double distanceKm) {
     return distanceKm * perKmRate;
   }
-
+  
   static double calculateWaitingFare(int waitingMinutes) {
     return waitingMinutes * waitingRatePerMinute;
   }

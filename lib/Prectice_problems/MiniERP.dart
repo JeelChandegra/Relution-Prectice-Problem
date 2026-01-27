@@ -10,7 +10,6 @@ class Profile {
   }
 }
 
-// Base User class
 abstract class User {
   String name;
 
@@ -20,7 +19,6 @@ abstract class User {
   void deleteProfile(List<Profile> profiles, int id);
 }
 
-// Admin class
 class Admin extends User {
   Admin(String name) : super(name);
 
@@ -39,7 +37,7 @@ class Admin extends User {
   }
 }
 
-// Manager class
+
 class Manager extends User {
   Manager(String name) : super(name);
 
@@ -80,32 +78,32 @@ class Employee extends User {
 }
 
 void main() {
-  // Profile storage
+
   List<Profile> profiles = [
     Profile(1, "Rahul"),
     Profile(2, "Anita"),
     Profile(3, "Karan"),
   ];
 
-  // Users
+
   User admin = Admin("AdminUser");
   User manager = Manager("ManagerUser");
   User employee = Employee("EmployeeUser", 2);
 
-  // Admin actions
+
   admin.viewProfiles(profiles);
   admin.deleteProfile(profiles, 1);
   admin.viewProfiles(profiles);
 
   print("");
 
-  // Manager actions
+
   manager.viewProfiles(profiles);
   manager.deleteProfile(profiles, 2);
 
   print("");
 
-  // Employee actions
+
   employee.viewProfiles(profiles);
   employee.deleteProfile(profiles, 3);
 }
