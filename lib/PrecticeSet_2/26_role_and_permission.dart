@@ -20,7 +20,7 @@ class User {
 
 
 class PermissionEngine {
-  final Map<String, Role> roles;
+  final Map<String, Role>   roles;
 
   PermissionEngine(this.roles);
 
