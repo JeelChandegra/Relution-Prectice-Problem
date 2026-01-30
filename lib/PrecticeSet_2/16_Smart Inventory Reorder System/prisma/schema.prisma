@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id           String           @id @default(uuid())
+  name         String
+  sku          String           @unique
+  currentStock Int
+  minStock     Int
+  leadTimeDays Int
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  history      ProductHistory[]
+}
+
+model ProductHistory {
+  id         String     @id @default(uuid())
+  productId  String
+  type       StockType
+  quantity   Int
+  createdAt  DateTime   @default(now())
+
+  product    Product   @relation(fields: [productId], references: [id])
+}
+
+enum StockType {
+  IN
+  OUT
+}

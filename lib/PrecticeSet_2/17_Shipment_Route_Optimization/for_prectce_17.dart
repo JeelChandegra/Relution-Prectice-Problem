@@ -1,6 +1,5 @@
 import 'dart:math';
 
-
 class Haversine {
   final Map<String, List<double>> location = {
     "Delhi": [28.6139, 77.2090],
@@ -151,12 +150,11 @@ final Map<String, List<Hop>> graph = {
 
 
 List<String> aStar(
-    String start,
-    String goal,
+    String start,  String goal,
     Haversine h,
     ) {
   final openSet = <String>{start};
-  final cameFrom = <String, String>{};
+  final cameFrom = <String, String>{};  
 
   final gScore = <String, double>{start: 0};
   final fScore = <String, double>{
