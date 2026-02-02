@@ -90,12 +90,12 @@ class Bank {
 }
 
 void main(){
-  Bank b= new Bank();
+  Bank b=  Bank();
   Account acc1 = b.createAccount(101, "Aman Sharma");
-  Account acc2 = b.createAccount(102, "jeel");
+
   Account? acc3 = b.getAccount(101);
   print(acc3);
-  Account acc4 = b.createAccount(101, "Amansdf Sharma");
+
 
 
   acc1.deposite(5000);

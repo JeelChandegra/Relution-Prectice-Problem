@@ -60,7 +60,7 @@ class Json_Parsar{
 
   void parse(){
     for (var line in data) {
-      List<String>colondata=line.split(";");
+
       Map<String, String> map = {};
 
       // split key-value pairs
