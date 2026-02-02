@@ -14,7 +14,7 @@ class AuditLog {
   @override
   String toString() {
     return '''
-Actor: $actor
+Actor: $actor 
 Action: $action
 Time: $timestamp
 Changes: $changes
