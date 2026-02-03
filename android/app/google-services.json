@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "769743180570",
+    "project_id": "multi-tenant-76396",
+    "storage_bucket": "multi-tenant-76396.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:769743180570:android:86b6b4311aa3d0adf392a3",
+        "android_client_info": {
+          "package_name": "com.example.reluition"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGW42DR4bkSXcwDBpp0IDPbUY1I09ijn4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
